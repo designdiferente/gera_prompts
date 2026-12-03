@@ -4341,7 +4341,10 @@ async function extractAllImages(files, onProgress){
     (pagesPerDataUrl[dataUrls[i]] = pagesPerDataUrl[dataUrls[i]] || new Set()).add(pageKey);
   });
   const DECORATIVE_MIN_PAGES = 3;
+  // bolinha com o rosto do modelo (site de fichas 4.2): quadrado de 417 px no topo; não é foto de peça
+  const ehBolinhaModelo = img => img.nearTop && img.canvas.width === 417 && img.canvas.height === 417;
   const uniqueImages = allImages.filter((img,i) => {
+    if (ehBolinhaModelo(img)) return false;
     const repeatsEnough = pagesPerDataUrl[dataUrls[i]].size >= DECORATIVE_MIN_PAGES;
     return !(repeatsEnough && img.nearTop); // só descarta se repete MUITO e fica no topo
   }).map((img) => ({...img}));
